@@ -43,5 +43,5 @@ test('manifests, SKILL.md frontmatter, AGENTS.md budget, and de-privatized catal
   }
 
   const evals = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'evals', 'evals.json'), 'utf8'));
-  assert.equal(evals.evals.length, 9);
+  assert.equal(evals.evals.length, 16);
 });

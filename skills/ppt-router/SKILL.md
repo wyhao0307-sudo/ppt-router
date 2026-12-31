@@ -74,7 +74,10 @@ Compose tasks across **4 layers** so tools collaborate instead of colliding:
 **Arbitration Rules**:
 - **Never** run two L3 deck renderers simultaneously on the same deck.
 - **L1 governs structure & word budget; L2 produces standalone image/SVG/chart assets on disk; L3 lays out slides and embeds L2 outputs; L4 validates the artifact.**
-- For **complex tasks** (e.g., data-heavy business report, thesis defense with architecture diagrams, pitch deck needing hero visuals), actively compose `L1 + L2 + L3 + L4` and execute L1 -> L2 -> L3 -> L4 sequentially.
+- For **complex multi-tool pipelines** (`L1 + L2 + L3 + L4`), serialize the handoff via `deck-plan.json` (see [references/deck-plan.md](./references/deck-plan.md)) and verify asset paths before L3 rendering:
+  ```bash
+  node "${SKILL_DIR}/scripts/validate_deck_plan.mjs" --input "<deck-plan.json>" --check-assets
+  ```
 - If a chosen primary route fails at runtime or hits a missing dependency, fall back cleanly to the `fallback_route` returned by `route_eval.mjs` (or `fallback_html.mjs` when installs are refused).
 
 ---

@@ -11,10 +11,11 @@ node "${SKILL_DIR}/scripts/pptx_static_qa.mjs" "<path/to/deck.pptx>"
 ```
 This checks every slide XML inside the `.pptx` archive for:
 - Slide count > 0 and valid XML structure
-- Negative shape coordinates (`x < 0` or `y < 0`)
+- Negative shape coordinates (`x < 0` or `y < 0`) across shapes, pictures, `<p:graphicFrame>` (tables/charts), and affine-mapped `<p:grpSp>` grouped elements
 - Out-of-bounds shapes (`x + cx > slideWidth` or `y + cy > slideHeight`)
 - Empty placeholder boxes left unfilled (e.g., `"Click to add title"`)
-- High text-density overflow risk (character count vs shape area & font size heuristic)
+- Per-paragraph (`<a:p>`) CJK/Latin weighted line-wrap overflow risk
+- Significant 2D AABB bounding-box overlaps between text-bearing shapes on the same slide
 
 ### Recommended Layer B: Pixel-Level Visual Inspection
 - If `probe_env` found **both `soffice` (LibreOffice) and `pdftoppm`**:

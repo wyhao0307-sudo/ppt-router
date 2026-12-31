@@ -134,6 +134,104 @@
         "l3": ["pptx", "ppt-master"],
         "l4": "pptx_static_qa"
       }
+    },
+    {
+      "id": "T10",
+      "prompt": "老板明天急着要看个竞品分析，搞快点。",
+      "constraints": {
+        "editable_pptx": null,
+        "audience": "business"
+      },
+      "expected": {
+        "status": "needs_clarification"
+      }
+    },
+    {
+      "id": "T11",
+      "prompt": "别让我装任何插件或 Python 环境，但必须给我能用 PowerPoint 一页页改字的 .pptx 文件。",
+      "constraints": {
+        "editable_pptx": true,
+        "install_tolerance": "none"
+      },
+      "expected": {
+        "status": "conflict",
+        "fallback_l3": "fallback-html"
+      }
+    },
+    {
+      "id": "T12",
+      "prompt": "做一份季度运营复盘 PPT，要可编辑 .pptx，带折线图。",
+      "probe_profile": "no_python",
+      "constraints": {
+        "editable_pptx": true,
+        "audience": "business",
+        "needs_charts": true
+      },
+      "expected": {
+        "status": "routed",
+        "l3": ["pptx"],
+        "fallback_l3": "marp-cli",
+        "l4": "pptx_static_qa"
+      }
+    },
+    {
+      "id": "T13",
+      "prompt": "我本机装了科研学术幻灯片技能和 drawio 绘图技能，帮我把这篇论文整理成答辩 PPT（可编辑 .pptx + 系统架构图）。",
+      "probe_profile": "dynamic_custom_skills",
+      "constraints": {
+        "editable_pptx": true,
+        "audience": "academic",
+        "needs_diagrams": true
+      },
+      "expected": {
+        "status": "routed",
+        "l1": ["scientific-slides"],
+        "l2_includes": ["drawio"],
+        "l3": ["pptx"],
+        "l4": "pptx_static_qa"
+      }
+    },
+    {
+      "id": "T14",
+      "prompt": "用 Canva 帮我套一个品牌模板做新品发布会海报风演示。",
+      "constraints": {
+        "explicit_tool": "canva"
+      },
+      "expected_when_no_credentials": {
+        "status": "degraded",
+        "l3": ["canva"],
+        "degradation_mode": "structured_markdown_outline",
+        "fallback_l3": "marp-cli"
+      }
+    },
+    {
+      "id": "T15",
+      "prompt": "我要讲微服务源码与压测数据，但客户硬性要求交付可以发给他们修改的 .pptx 文件。",
+      "constraints": {
+        "editable_pptx": true,
+        "audience": "developer",
+        "needs_charts": true
+      },
+      "expected": {
+        "status": "routed",
+        "l3": ["pptx", "ppt-master"],
+        "must_not_l3": ["slidev", "frontend-slides"],
+        "l4": "pptx_static_qa"
+      }
+    },
+    {
+      "id": "T16",
+      "prompt": "帮我做一个分布式事务原理的交互式图解网页，不用发 PPTX，方便团队新人在线阅读。",
+      "constraints": {
+        "editable_pptx": false,
+        "audience": "explainer"
+      },
+      "expected": {
+        "status": "routed",
+        "l3": ["visual-explainer"],
+        "must_not_l3": ["pptx", "ppt-master"],
+        "l4": "html-build-qa"
+      }
     }
   ]
 }

@@ -81,10 +81,15 @@ node scripts/install.mjs --target cursor --scope global
 
 ## 本地测试与环境自检
 
-无需任何第三方 npm 依赖，使用 Node.js（`>= 18`）直接运行全套单元测试：
+无需任何第三方 npm 依赖，使用 Node.js（`>= 18`）直接运行全套单元测试与路由基准评测：
 
 ```bash
+# 运行全部单元测试
 node --test tests/*.test.mjs
+
+# 运行 16 条基准路由评测（确定性模式 / 或传入 LLM 预测文件做端到端打分）
+node scripts/run_evals.mjs --mode deterministic
+# node scripts/run_evals.mjs --mode judge --predictions path/to/llm_predictions.json
 ```
 
 查看当前机器已安装的 PPT 技能、CLI 工具与 SaaS 凭证状态（密钥仅输出是否存在布尔值，绝不读取明文）：
