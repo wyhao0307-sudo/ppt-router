@@ -97,3 +97,17 @@ node scripts/run_evals.mjs --mode deterministic
 ```bash
 node skills/ppt-router/scripts/probe_env.mjs
 ```
+
+---
+
+## 多模型盲测基准（16 条自然语言用例 `T1–T16`）
+
+使用隔离的盲测子代理（仅允许读取 `SKILL.md`、`routing-matrix.md` 与 `catalog.json`，屏蔽 `evals/` 与路由源码）对比“**先抽约束再走 `route_eval.mjs`（Pass A）**”与“**跳过脚本、纯 LLM 直算（Pass B）**”的准确率：
+
+| 模型档位 | Pass A：抽约束 → `route_eval.mjs` | Pass B：跳过脚本直算 | 关键实测差异 |
+| :--- | :---: | :---: | :--- |
+| **`Hydrogen (High)`** | **16 / 16（100%）** | **15 / 16（93.75%）** | Pass B 在 `T12`（缺 Python）把 `status` 错判为 `degraded`。 |
+| **`flash`** | **16 / 16（100%）** | **14 / 16（87.5%）** | Pass B 在 `T4` 漏配 L2 素材、在 `T12` 错判 `status`。 |
+| **`flash_lite`** | **15 / 16（93.75%）** | **6 / 16（37.5%）** | Pass A 仅 `T4` 漏抽图表/架构图约束；Pass B 大量出现 `l4` 命名漂移与漏判 SaaS 降级。 |
+
+> **评测边界说明**：以上结果均在 Gemini 模型体系的三档规格上测得，尚未覆盖跨厂商模型（如 Claude / Codex / DeepSeek）及下游实际渲染成品的视觉评分；数据充分验证了 **`route_eval.mjs` 确定性路由对中轻量模型的稳定性增益**。

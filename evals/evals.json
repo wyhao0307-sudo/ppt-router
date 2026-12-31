@@ -62,6 +62,7 @@
         "l3": ["slidev", "marp-cli"],
         "preferred_l3": "slidev",
         "must_not_l3": ["pptx", "ppt-master"],
+        "l2_any_of": ["diagram-design", "chart-visualization"],
         "l4": "html-build-qa"
       }
     },

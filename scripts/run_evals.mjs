@@ -104,6 +104,12 @@ export function evaluateOutcome(tc, actual) {
       }
     }
   }
+  if (exp.l2_any_of && exp.l2_any_of.length > 0) {
+    const hasAny = exp.l2_any_of.some((cand) => (pipe.l2 || []).includes(cand));
+    if (!hasAny) {
+      failures.push(`l2: expected at least one of [${exp.l2_any_of.join(', ')}], got [${(pipe.l2 || []).join(', ')}]`);
+    }
+  }
   if (exp.l4 && pipe.l4 !== exp.l4) {
     failures.push(`l4: expected "${exp.l4}", got "${pipe.l4}"`);
   }
