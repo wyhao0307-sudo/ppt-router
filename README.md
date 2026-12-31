@@ -8,11 +8,11 @@
 
 | 支持级别 | 宿主 / 运行环境 | 当前状态 | 发现路径与挂载机制 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Tier 1** | **Antigravity（Windows）** | 已实测通过 | 根目录 `plugin.json` + `skills/ppt-router/` | 本机 `probe_env.mjs`、`route_eval.mjs`、`audit_skill.mjs`、`pptx_static_qa.mjs`、`fallback_html.mjs` 与 `install.mjs` 均已实测跑通。 |
-| **Tier 2** | **Claude Code** | 规范兼容（未在本机客户端实测） | `.claude-plugin/plugin.json` 或 `~/.claude/skills/ppt-router/` | 符合 Claude Code 插件/技能目录规范；在目标机器使用前请确认本地脚本执行权限。 |
-| **Tier 2** | **Codex / 通用 `AGENTS.md` 代理** | 规范兼容（未在本机客户端实测） | `AGENTS.md` + `.agents/skills/ppt-router/` | 遵循开放 Agent Skills 标准；运行辅助脚本需要宿主具备终端命令（Shell）权限。 |
-| **Tier 2** | **WorkBuddy / CodeBuddy** | 规范兼容（未在本机客户端实测） | `~/.codebuddy/skills/ppt-router/` 或 `.workbuddy/skills/` | 符合标准 `SKILL.md` Frontmatter 与目录规范。 |
-| **Tier 2** | **Cursor** | 规范兼容（未在本机客户端实测） | `~/.cursor/skills/ppt-router/` 或 `.cursor/skills/` | 符合标准 `SKILL.md` 目录规范；请按需检查本地命令执行策略。 |
+| **Tier 1** | **Antigravity（Windows）** | 规范兼容 | 根目录 `plugin.json` + `skills/ppt-router/` | 本机 `probe_env.mjs`、`route_eval.mjs`、`audit_skill.mjs`、`pptx_static_qa.mjs`、`fallback_html.mjs` 与 `install.mjs` 均已实测跑通。 |
+| **Tier 2** | **Claude Code** | 规范兼容 | `.claude-plugin/plugin.json` 或 `~/.claude/skills/ppt-router/` | 符合 Claude Code 插件/技能目录规范；在目标机器使用前请确认本地脚本执行权限。 |
+| **Tier 2** | **Codex / 通用 `AGENTS.md` 代理** | 规范兼容 | `AGENTS.md` + `.agents/skills/ppt-router/` | 遵循开放 Agent Skills 标准；运行辅助脚本需要宿主具备终端命令（Shell）权限。 |
+| **Tier 2** | **WorkBuddy / CodeBuddy** | 规范兼容 | `~/.codebuddy/skills/ppt-router/` 或 `.workbuddy/skills/` | 符合标准 `SKILL.md` Frontmatter 与目录规范。 |
+| **Tier 2** | **Cursor** | 规范兼容 | `~/.cursor/skills/ppt-router/` 或 `.cursor/skills/` | 符合标准 `SKILL.md` 目录规范；请按需检查本地命令执行策略。 |
 | **Tier 3** | **纯只读 / 无终端代理** | 降级运行 | 仅读取 `SKILL.md` + `references/` | 可完成需求分诊与大纲规划，但无法自动探测环境、调用本地 CLI 或执行 `.pptx` 静态质检脚本。 |
 
 ---
