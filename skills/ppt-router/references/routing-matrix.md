@@ -2,12 +2,13 @@
 
 ## 1. Hard Decision Rules (Ordered Top-to-Bottom, No Static Scoring Weights)
 
-1. **Zero-Install Constraint (`install_tolerance == "none"`)**:
-   - If the user refuses all external installs and does not require editable `.pptx`:
-     - L3 = `fallback-html` (`scripts/fallback_html.mjs`).
-     - Fallback if Node missing: structured Markdown slide deck directly in response.
-2. **Missing Critical Constraints (`editable == null` AND `audience == null` AND `!explicit_tool`)**:
-   - Do **not** guess a renderer. Return `status: "needs_clarification"` with 1 focused question asking:
+1. **Conflicting Constraints (`install_tolerance == "none"` AND `editable_pptx == true`)**:
+   - Return `status: "conflict"` explaining that editable `.pptx` requires local Python/`.pptx` tooling, and offer two explicit choices: allow gated install/runtime, or relax editability to `fallback-html`.
+2. **Zero-Install Constraint (`install_tolerance == "none"` AND `editable_pptx != true`)**:
+   - L3 = `fallback-html` (`scripts/fallback_html.mjs`).
+   - Fallback if Node missing: structured Markdown slide deck directly in response.
+3. **Missing Critical Constraints (`!explicit_tool` AND `(editable == null || audience == null)`)**:
+   - Do **not** guess a renderer. Return `status: "needs_clarification"` with 1 focused question asking for whichever constraint(s) are missing:
      1) Do you need an editable `.pptx` file, or are web HTML / PDF fine?
      2) Who is the audience / what style (business report, academic defense, developer talk, or pitch)?
 3. **Explicit SaaS Request (`explicit_tool` in `["gamma", "canva"]`)**:

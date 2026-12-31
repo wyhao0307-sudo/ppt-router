@@ -8,12 +8,14 @@
 
 | 支持级别 | 宿主 / 运行环境 | 当前状态 | 发现路径与挂载机制 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Tier 1** | **Antigravity（Windows）** | 规范兼容 | 根目录 `plugin.json` + `skills/ppt-router/` | 本机 `probe_env.mjs`、`route_eval.mjs`、`audit_skill.mjs`、`pptx_static_qa.mjs`、`fallback_html.mjs` 与 `install.mjs` 均已实测跑通。 |
-| **Tier 2** | **Claude Code** | 规范兼容 | `.claude-plugin/plugin.json` 或 `~/.claude/skills/ppt-router/` | 符合 Claude Code 插件/技能目录规范；在目标机器使用前请确认本地脚本执行权限。 |
-| **Tier 2** | **Codex / 通用 `AGENTS.md` 代理** | 规范兼容 | `AGENTS.md` + `.agents/skills/ppt-router/` | 遵循开放 Agent Skills 标准；运行辅助脚本需要宿主具备终端命令（Shell）权限。 |
-| **Tier 2** | **WorkBuddy / CodeBuddy** | 规范兼容 | `~/.codebuddy/skills/ppt-router/` 或 `.workbuddy/skills/` | 符合标准 `SKILL.md` Frontmatter 与目录规范。 |
-| **Tier 2** | **Cursor** | 规范兼容 | `~/.cursor/skills/ppt-router/` 或 `.cursor/skills/` | 符合标准 `SKILL.md` 目录规范；请按需检查本地命令执行策略。 |
+| **Tier 1** | **Antigravity（Windows）** | 已实测通过 | 根目录 `plugin.json` + `skills/ppt-router/` | 本机 `probe_env.mjs`、`route_eval.mjs`、`audit_skill.mjs`、`install_allowlisted.mjs`、`pptx_static_qa.mjs`、`fallback_html.mjs` 与 `install.mjs` 均已实测跑通。 |
+| **Tier 2** | **Claude Code** | 仅目录规范兼容（未在本机客户端实测） | `.claude-plugin/plugin.json` 或 `~/.claude/skills/ppt-router/` | 符合 Claude Code 插件/技能目录规范；在目标机器使用前请确认本地脚本执行权限。 |
+| **Tier 2** | **Codex / 通用 `AGENTS.md` 代理** | 仅目录规范兼容（未在本机客户端实测） | `AGENTS.md` + `.agents/skills/ppt-router/` | 遵循开放 Agent Skills 标准；运行辅助脚本需要宿主具备终端命令（Shell）权限。 |
+| **Tier 2** | **WorkBuddy / CodeBuddy** | 仅目录规范兼容（未在本机客户端实测） | `~/.codebuddy/skills/ppt-router/` 或 `.workbuddy/skills/` | 符合标准 `SKILL.md` Frontmatter 与目录规范。 |
+| **Tier 2** | **Cursor** | 仅目录规范兼容（未在本机客户端实测） | `~/.cursor/skills/ppt-router/` 或 `.cursor/skills/` | 符合标准 `SKILL.md` 目录规范；请按需检查本地命令执行策略。 |
 | **Tier 3** | **纯只读 / 无终端代理** | 降级运行 | 仅读取 `SKILL.md` + `references/` | 可完成需求分诊与大纲规划，但无法自动探测环境、调用本地 CLI 或执行 `.pptx` 静态质检脚本。 |
+
+> **多 PPT 技能共存防抢占提示**：如果你本机同时安装了多个描述宽泛的 PPT Skill（如 `pptx`、`ppt-master`、`scientific-slides` 等），宿主调度器可能会绕过路由器直接触发子技能。建议显式使用 `/ppt-router` 调用，或在工作区规则中声明“所有演示文稿任务先通过 `ppt-router` 分诊路由”。
 
 ---
 
@@ -69,9 +71,10 @@ node scripts/install.mjs --target cursor --scope global
 
 - **仅白名单来源** 可在用户明确确认后执行安装（安装前展示仓库地址、可信级别、系统依赖及目标作用域）。
 - **非白名单外部检索结果**（来自 `npx skills find` 或网页搜索）**严格只展示仓库信息与风险提示，禁止自动安装**，由用户自行审阅源码后手动决定。
-- 任何新下载或待挂载的第三方 Skill 目录，均可先用内置静态安全审计脚本扫描：
+- 任何新下载或待挂载的第三方 Skill 目录，均可先用内置静态安全审计脚本扫描；对于白名单 Git 技能，可使用隔离暂存 + 审计 + Commit 锁定的一体化安装脚本：
   ```bash
   node skills/ppt-router/scripts/audit_skill.mjs <skill-dir>
+  node skills/ppt-router/scripts/install_allowlisted.mjs --id pptx --target agents --scope global --dry-run
   ```
 
 ---

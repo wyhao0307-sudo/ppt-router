@@ -31,25 +31,26 @@ Extract these 6 constraints from the user request before touching any downstream
 5. **SaaS Preference**: Did the user explicitly request an online SaaS (`gamma`, `canva`)?
 6. **Install Tolerance**: Did the user refuse new installs / offline-only / zero-setup?
 
-**Clarification Gate**: If **editability/format** OR **audience/genre** is missing and ambiguous (e.g., `"Make a 12-slide PPT about EV battery safety"`), **stop and ask 1 concise multiple-choice question** covering delivery format and audience before selecting tools. Do not guess a renderer on an underspecified prompt.
+**Clarification Gate**: When `!explicit_tool` and `install_tolerance != "none"`, if **editability/format** OR **audience/genre** is missing (`editable_pptx == null || audience == null`), **stop and ask 1 concise multiple-choice question** covering the missing constraint(s) before selecting tools. If `install_tolerance == "none"` AND `editable_pptx == true`, report the conflict explicitly instead of silently installing dependencies.
 
 ---
 
 ## Step 2: Real Environment Probe
 
-Run the zero-dependency environment probe first:
+Run the zero-dependency environment probe first (pass `--host-caps` for capabilities you actually possess in this session, such as `browser,image_tool,mcp:gamma,mcp:canva`):
 
 ```bash
-node "${SKILL_DIR}/scripts/probe_env.mjs"
+node "${SKILL_DIR}/scripts/probe_env.mjs" --host-caps "browser,image_tool"
 ```
 
-Pass `--extra-skill-dir "<path>"` if the host stores plugins outside standard roots (e.g., local plugin directories).
+Pass `--extra-skill-dir "<path>"` if the host stores skills outside standard roots.
 
 Inspect the JSON output:
-- `skills`: exact installed skills found across workspace & global roots (with absolute paths)
-- `runtimes`: `node`, `npx`, `git`, `python` (distinguishes Windows Store stub from real Python), `ffmpeg`
+- `skills`: exact installed skills found across workspace & global roots, including parsed `description` and `inferred_roles` for dynamic matching
+- `runtimes`: `node`, `npx` (uses `npx.cmd` on Windows and verifies executability), `git`, `python` (distinguishes Windows Store stub from real Python), `ffmpeg`
 - `renderers`: `soffice` (LibreOffice), `pdftoppm`, `marp`, `slidev`, `playwright`
 - `saas_env`: boolean presence only (`true`/`false`) for `GAMMA_API_KEY`, `CANVA_ACCESS_TOKEN` — never read or print secret values
+- `capabilities`: `pptx_pixel_qa`, `host_caps_provided`, `browser`, `image_tool`, `mcp_saas`
 
 ---
 
@@ -82,10 +83,13 @@ Compose tasks across **4 layers** so tools collaborate instead of colliding:
 
 Consult [references/install-security.md](./references/install-security.md) before recommending or installing any missing skill/CLI:
 
-1. **Allowlisted entries** (listed in `references/catalog.json` with `allowlisted: true`):
-   - Present repository source, trust tier, required system dependencies, and target install scope (recommend user-global `-g`, offering workspace-local `.agents/skills/` as an option).
-   - **Wait for explicit user confirmation** before running `npx skills add` or package installation.
-   - After staging/downloading, run `node "${SKILL_DIR}/scripts/audit_skill.mjs" "<installed-skill-dir>"` before invoking it.
+1. **Allowlisted entries** (listed in `references/catalog.json` with `allowlisted: true` and `install.type == "git-skill"`):
+   - Present repository URL, trust tier, required system dependencies, and target install scope (recommend user-global `-g`, offering workspace-local `.agents/skills/` as an option).
+   - **Wait for explicit user confirmation** before running the staged secure installer:
+     ```bash
+     node "${SKILL_DIR}/scripts/install_allowlisted.mjs" --id "<catalog-id>" --target agents --scope global
+     ```
+     This clones into an isolated staging directory without running lifecycle scripts, pins the resolved commit SHA, runs `audit_skill.mjs`, and only then copies to the target skill directory.
 2. **Non-allowlisted external entries** (discovered via `npx skills find` or web search):
    - **STRICTLY DISPLAY-ONLY**: Show repository URL, stars/installs, and detected dependencies so the user can inspect and install manually. **NEVER auto-install non-allowlisted skills.**
 3. **SaaS routes (`gamma`, `canva`)**:
