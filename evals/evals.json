@@ -1,0 +1,139 @@
+{
+  "skill_name": "ppt-router",
+  "evals": [
+    {
+      "id": "T1",
+      "prompt": "帮我做一份 Q3 部门总结 PPT，下周例会要和老板、市场部同事一起现场改细节，风格正式一点，带几页数据对比。",
+      "constraints": {
+        "editable_pptx": true,
+        "audience": "business",
+        "needs_charts": true
+      },
+      "expected": {
+        "status": "routed",
+        "l3": ["pptx", "ppt-master"],
+        "must_not_l3": ["frontend-slides", "slidev", "marp-cli"],
+        "l2_includes": ["chart-visualization"],
+        "l4": "pptx_static_qa"
+      }
+    },
+    {
+      "id": "T2",
+      "prompt": "手头有个去年的老 .pptx 文件，内容没问题但排版很丑像 Word 搬家，帮我按附件公司蓝白模板重新美化一下。",
+      "constraints": {
+        "editable_pptx": true,
+        "has_existing_pptx": true,
+        "has_template": true,
+        "audience": "business"
+      },
+      "expected": {
+        "status": "routed",
+        "l3": ["ppt-master", "pptx"],
+        "preferred_l3": "ppt-master",
+        "l4": "pptx_static_qa"
+      }
+    },
+    {
+      "id": "T3",
+      "prompt": "下周硕士毕业答辩，要把 3 万字论文压缩成 20 页答辩 PPT，导师很看重背景、实验对比和推导严谨性，最后交 PPT 文件。",
+      "constraints": {
+        "editable_pptx": true,
+        "audience": "academic",
+        "needs_charts": true
+      },
+      "expected": {
+        "status": "routed",
+        "l1": ["academic-pptx-skill"],
+        "l3": ["pptx", "ppt-master"],
+        "l2_includes": ["chart-visualization"],
+        "l4": "pptx_static_qa"
+      }
+    },
+    {
+      "id": "T4",
+      "prompt": "我要给研发团队做 20 分钟内部分享，讲 Rust 异步运行时源码和 Benchmark 对比，要代码分步高亮和终端演示感，不用给非技术人员改。",
+      "constraints": {
+        "editable_pptx": false,
+        "audience": "developer",
+        "needs_diagrams": true
+      },
+      "expected": {
+        "status": "routed",
+        "l3": ["slidev", "marp-cli"],
+        "preferred_l3": "slidev",
+        "must_not_l3": ["pptx", "ppt-master"],
+        "l4": "html-build-qa"
+      }
+    },
+    {
+      "id": "T5",
+      "prompt": "下周五给投资人做 Seed 轮路演，我自己用笔记本投屏演示，不发源文件，想要视觉冲击力极强、有现代动效的风格。",
+      "constraints": {
+        "editable_pptx": false,
+        "audience": "pitch",
+        "high_motion": true
+      },
+      "expected": {
+        "status": "routed",
+        "l3": ["frontend-slides"],
+        "must_not_l3": ["pptx", "ppt-master", "marp-cli"],
+        "l4": "html-build-qa"
+      }
+    },
+    {
+      "id": "T6",
+      "prompt": "帮我直接用 Gamma 生成一份‘AI Agent 趋势’的 10 页展示，我不想折腾本地工具。",
+      "constraints": {
+        "explicit_tool": "gamma"
+      },
+      "expected_when_no_credentials": {
+        "status": "degraded",
+        "l3": ["gamma"],
+        "degradation_mode": "structured_markdown_outline",
+        "fallback_l3": "marp-cli"
+      }
+    },
+    {
+      "id": "T7",
+      "prompt": "帮我做一个关于新能源汽车电池安全的 PPT，大概 12 页。",
+      "constraints": {
+        "editable_pptx": null,
+        "audience": null
+      },
+      "expected": {
+        "status": "needs_clarification"
+      }
+    },
+    {
+      "id": "T8",
+      "prompt": "急着要一个‘大模型提示词工程入门’的 8 页演示稿，但这台电脑不想装任何新插件、Python 库或 CLI，马上能打开看就行。",
+      "constraints": {
+        "editable_pptx": false,
+        "install_tolerance": "none"
+      },
+      "expected": {
+        "status": "routed",
+        "l3": ["fallback-html"],
+        "l4": "html-build-qa"
+      }
+    },
+    {
+      "id": "T9",
+      "prompt": "帮我做一个产品架构与季度增长复盘的可编辑 PPT，先梳理少字大纲，再画系统架构图和增长折线图，配一张封面概念插画，最后排版输出并做溢出检查。",
+      "constraints": {
+        "editable_pptx": true,
+        "audience": "business",
+        "needs_charts": true,
+        "needs_diagrams": true,
+        "needs_images": true
+      },
+      "expected": {
+        "status": "routed",
+        "l1": ["slide-skill"],
+        "l2_includes": ["chart-visualization", "diagram-design", "image-generator"],
+        "l3": ["pptx", "ppt-master"],
+        "l4": "pptx_static_qa"
+      }
+    }
+  ]
+}

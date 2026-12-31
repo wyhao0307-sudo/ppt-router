@@ -1,0 +1,12 @@
+{
+  "name": "ppt-router",
+  "displayName": "PPT Router",
+  "version": "0.1.0",
+  "description": "Diagnose presentation requirements, probe local skills/CLI/SaaS availability, compose multi-tool PPT pipelines, enforce supply-chain security, and verify output quality.",
+  "author": {
+    "name": "wyhao0307-sudo",
+    "url": "https://github.com/wyhao0307-sudo"
+  },
+  "homepage": "https://github.com/wyhao0307-sudo/ppt-router",
+  "repository": "https://github.com/wyhao0307-sudo/ppt-router"
+}

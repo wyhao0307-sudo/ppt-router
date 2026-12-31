@@ -1,0 +1,114 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --border: rgba(148, 163, 184, 0.22);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+.deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6vh 8vw;
+  background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 48%), var(--bg);
+}
+
+.slide.active {
+  display: flex;
+}
+
+.slide.title-slide {
+  align-items: flex-start;
+}
+
+.kicker {
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+h1, h2 {
+  margin: 0 0 1.25rem 0;
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(2.1rem, 4.5vw, 3.6rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); }
+
+.subtitle {
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+  max-width: 52ch;
+  line-height: 1.6;
+}
+
+ul {
+  margin: 0.5rem 0 0 0;
+  padding-left: 1.4rem;
+  max-width: 68ch;
+}
+
+li {
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+  line-height: 1.65;
+  margin-bottom: 0.7rem;
+}
+
+.notes-box {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 68ch;
+}
+
+.hud {
+  position: fixed;
+  right: 2rem;
+  bottom: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.hud button {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+.hud button:hover {
+  border-color: var(--accent);
+}

@@ -1,0 +1,12 @@
+{
+  "name": "ppt-router",
+  "version": "0.1.0",
+  "description": "Multi-tool presentation router with environment probing, 4-layer pipeline composition, strict install security policy, and .pptx QA.",
+  "author": {
+    "name": "wyhao0307-sudo",
+    "url": "https://github.com/wyhao0307-sudo"
+  },
+  "homepage": "https://github.com/wyhao0307-sudo/ppt-router",
+  "repository": "https://github.com/wyhao0307-sudo/ppt-router",
+  "skills": "./skills/"
+}
